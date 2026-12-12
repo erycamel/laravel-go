@@ -2,6 +2,8 @@ package seeders
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 
 	laravel "go.laravel.com"
 
@@ -19,6 +21,10 @@ func database(ctx context.Context) error {
 	_, err := factories.User.Create(ctx, func(user *models.User) {
 		user.Name = "Test User"
 		user.Email = "test@example.com"
+
+		sum := sha256.Sum256([]byte("password"))
+		hashed := hex.EncodeToString(sum[:])
+		user.APIToken = &hashed
 	})
 
 	return err

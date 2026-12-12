@@ -21,4 +21,6 @@ laravel make:migration add_api_token_to_users_table --create=users
 laravel migrate
 laravel route:list
 
+go test ./tests/feature -v -count=1
+
 curl -si http://127.0.0.1:8000/api/me -H 'Authorization: Bearer secret-token'
