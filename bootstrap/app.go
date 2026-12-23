@@ -59,11 +59,13 @@ func Options() laravel.Options {
 		Services: laravel.BuildServices(services.New),
 
 		Packages: []laravel.Package{
+			// https://spatie.be/docs/laravel-permission-go
 			permission.New(func(cfg *permission.Config) {
 				cfg.Migrate = func(ctx context.Context) error {
 					return createPermissionTables(ctx, *cfg)
 				}
 			}),
+
 			// suspiciouslogin.New(func(cfg *suspiciouslogin.Config) {
 			//     cfg.Email = func(ctx context.Context, user suspiciouslogin.User) (string, error) {
 			//         if user.Type != model.MorphName[models.User]() || user.ID == "" {

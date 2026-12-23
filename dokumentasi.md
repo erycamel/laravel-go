@@ -28,7 +28,7 @@ go test ./tests/feature -v -count=1
 
 curl -si http://127.0.0.1:8000/api/me -H 'Authorization: Bearer password'
 
-curl -si  http://127.0.0.1:8000/api/me \
+curl -si  http://127.0.0.1:8000/api/me \160467
    -H "Accept: application/json"  \
    -H 'Authorization: Bearer password'  
 ```
@@ -48,4 +48,10 @@ ls -lh app
 ```bash
 ./app migrate:status
 curl -si http://127.0.0.1:8000/up
+```
+
+## Contoh CRUD 
+### Url: https://dev.to/bangkah/belajar-laravel-for-go-membangun-aplikasi-crud-full-stack-dengan-sqlite-inertia-dan-react-2h6n
+```bash
+curl -si http://localhost:8000/items
 ```
